@@ -29,7 +29,6 @@ The current implementation allows users to contain, disable, and re-enable Chrom
 - [Support](#support)
 - [License](#license)
 
-
 ## Installation
 
 The application can be installed through Foundry's app import functionality. You'll need appropriate permissions in your Foundry environment, as well as the appropriate GCP service account credentials to import and install the application.
@@ -60,8 +59,8 @@ The application can be installed through Foundry's app import functionality. You
     >
     > Examples:
     >
-    >   - /MyParent/ChromeOS_Quarantine
-    >   - id:01234567890
+    > - /MyParent/ChromeOS_Quarantine
+    > - id:01234567890
 - **Google Admin Customer ID**
   - You can find this in [account settings](https://admin.google.com/u/3/ac/accountsettings)
 
