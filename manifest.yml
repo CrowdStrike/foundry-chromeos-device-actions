@@ -1,10 +1,11 @@
 app_id: f1d61f92850840688c4cc24088eece68
-name: ChromeOS
+name: ChromeOS Device Actions
 description: A Foundry app for managing and securing ChromeOS devices through the Google Admin API
-logo: ""
-vendor: ""
-vendor_products: []
-use_case: ""
+logo: https://assets.falcon.us-2.crowdstrike.com/apps/f1d61f92850840688c4cc24088eece68/falconlogo.png
+vendor: CrowdStrike
+vendor_products:
+    - Falcon Insight for ChromeOS
+use_case: Endpoint security
 manifest_version: "2023-05-09"
 ignored:
     - .+/node_modules$
@@ -40,7 +41,7 @@ ui:
 api_integrations:
     - id: addabf03e7c94b83a8db326b3e1abdaa
       name: chromeos-api
-      description: ""
+      description: "ChromeOS API Integrations"
       path: api-integrations/ChromeOS_API.json
 rtr_scripts: []
 collections: []
@@ -61,14 +62,15 @@ functions:
     - id: 779d112ecd2a4ca5bd3ddbfa72dbd2bc
       name: chromeos-actions
       config: null
-      description: Manage and control ChromeOS devices including organizational unit placement and device status
+      description: Manage and control ChromeOS devices including organizational unit placement and device status.
       path: functions/chromeos-actions
       environment_variables: {}
       handlers:
         - name: Move ChromeOS Device to Organizational Unit
-          description: Move a ChromeOS device to a specified Organizational Unit (OU)
+          description: Move a ChromeOS device to a specified Organizational Unit (OU).
           method: POST
           api_path: /move_chromeos_device
+          payload_type: ""
           request_schema: schemas/move_chromeos_device_request_schema.json
           response_schema: schemas/move_chromeos_device_response_schema.json
           workflow_integration:
@@ -82,9 +84,10 @@ functions:
                 - ChromeOS FaaS
           permissions: []
         - name: Change ChromeOS Device Status
-          description: Enable (provisioned) or disable a ChromeOS device to control access and functionality
+          description: Enable (provisioned) or disable a ChromeOS device to control access and functionality.
           method: POST
           api_path: /change_device_status
+          payload_type: ""
           request_schema: schemas/change_device_status_request_schema.json
           response_schema: schemas/change_device_status_response_schema.json
           workflow_integration:
@@ -103,4 +106,18 @@ parsers: []
 logscale:
     saved_searches: []
 lookup_files: []
-app_docs: []
+docs:
+    id: 32a7b7956f8040d28b0f825562f05fc2
+    path: app_docs
+    entrypoint: README.md
+    links:
+        - appcatalog1024.png
+        - chromeos.png
+        - configuration1024.png
+        - permissions1024.png
+        - roles.png
+        - uiextension.png
+        - wf1condition.png
+        - wf1main.png
+        - wf1movedevice.png
+        - wf1status.png
